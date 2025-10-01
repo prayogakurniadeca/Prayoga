@@ -1,0 +1,208 @@
+/* Palet Warna Modern: 
+   - Primary: #3498db (Biru cerah)
+   - Secondary: #2c3e50 (Biru tua/Navy)
+   - Accent: #e74c3c (Merah/Aksen) 
+   - Background: #ecf0f1 (Abu-abu terang)
+*/
+
+/* --- Gaya Dasar & Typography (Inter) --- */
+body {
+    font-family: 'Inter', sans-serif; /* Font Modern */
+    line-height: 1.6;
+    margin: 0;
+    padding: 0;
+    background-color: #ecf0f1; 
+    color: #333;
+}
+
+/* --- Container Utama (Grid Layout) --- */
+.container {
+    width: 90%;
+    max-width: 1100px;
+    margin: 30px auto;
+    display: grid;
+    grid-template-columns: 1.2fr 3fr; 
+    gap: 30px;
+    /* Meningkatkan bayangan untuk kesan mendalam */
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15); 
+}
+
+/* --- Sidebar / Kolom Kiri --- */
+.sidebar {
+    background-color: #2c3e50;
+    color: white;
+    padding: 30px 20px;
+    border-radius: 10px 0 0 10px; 
+    align-self: start;
+    position: sticky; 
+    top: 30px;
+}
+
+.sidebar-title {
+    color: #3498db; 
+    border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+    padding-bottom: 5px;
+    margin-top: 25px;
+    margin-bottom: 15px;
+    font-weight: 600;
+}
+
+.photo-placeholder {
+    width: 150px;
+    height: 150px;
+    margin: 0 auto 20px;
+    overflow: hidden;
+    border: 5px solid #3498db;
+    border-radius: 50%;
+    box-shadow: 0 0 0 5px rgba(255, 255, 255, 0.1);
+}
+
+.photo-placeholder img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.contact-link {
+    color: white; 
+    text-decoration: none;
+    transition: color 0.3s;
+    font-weight: 500;
+}
+
+.contact-link:hover {
+    color: #3498db; 
+    text-decoration: underline; 
+}
+
+/* --- GAYA NAVIGASI MODERN (SPLIT & STICKY) --- */
+.sticky-nav {
+    background-color: #2c3e50; 
+    width: 100%;
+    grid-column: 2 / 3; 
+    padding: 10px 30px; 
+    margin-bottom: 30px; 
+    display: flex;
+    justify-content: space-between; 
+    align-items: center; 
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    
+    position: sticky; 
+    top: 0; 
+    z-index: 100; 
+    border-radius: 0 0 8px 8px; 
+}
+
+.nav-brand {
+    color: #3498db; 
+    font-size: 1.2em;
+    font-weight: 900; /* Lebih Bold */
+    text-transform: uppercase;
+}
+
+.nav-links {
+    display: flex; 
+    gap: 15px; 
+}
+
+.nav-links a {
+    color: white; 
+    text-decoration: none;
+    font-weight: 600;
+    padding: 8px 10px;
+    border-radius: 4px;
+    transition: background-color 0.3s, color 0.3s;
+    text-transform: uppercase;
+    font-size: 0.9em;
+}
+
+.nav-links a:hover {
+    background-color: #3498db; 
+    color: white;
+}
+
+/* --- Header / Hero (Di Main Content) --- */
+.main-content {
+    padding-right: 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+.hero {
+    background-color: white;
+    padding: 30px 40px;
+    border-radius: 0 10px 0 0; 
+    margin-bottom: 30px;
+    border-top: 5px solid #3498db;
+}
+
+/* --- Gaya Canggih: Glassmorphism dan Scroll Reveal --- */
+.section {
+    /* Glassmorphism Effect */
+    background-color: rgba(255, 255, 255, 0.9); 
+    backdrop-filter: blur(8px); /* Kunci utama Glassmorphism */
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.1); 
+    border-radius: 12px; /* Lebih Rounded */
+
+    padding: 30px 40px;
+    margin-bottom: 25px; /* Jarak antar section */
+}
+
+/* Initial State untuk Scroll Reveal */
+.reveal {
+    position: relative;
+    opacity: 0;
+    transform: translateY(60px); /* Mulai dari bawah */
+    transition: opacity 0.7s ease-out, transform 0.7s ease-out; /* Animasi 0.7s */
+}
+
+/* Final State untuk Scroll Reveal (Aktif) */
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+/* Styling Pengalaman Kerja (Timeline look) */
+.job-entry {
+    background-color: rgba(245, 245, 245, 0.8); /* Card di dalam Card */
+    padding: 15px;
+    border-radius: 8px;
+    border-left: 3px solid #3498db;
+    margin-bottom: 15px;
+}
+
+/* --- Footer & Responsif --- */
+footer {
+    text-align: center;
+    padding: 20px;
+    margin-top: 30px;
+    background-color: #2c3e50;
+    color: #bdc3c7;
+    font-size: 0.8em;
+}
+
+/* Responsif untuk Layar Kecil */
+@media (max-width: 950px) {
+    .container {
+        grid-template-columns: 1fr; 
+        margin: 0;
+        box-shadow: none;
+    }
+    .sticky-nav {
+        grid-column: 1 / 2;
+        padding: 10px 20px; 
+        flex-wrap: wrap; 
+        gap: 10px;
+    }
+    .nav-brand {
+        flex-basis: 100%; 
+        text-align: center;
+        margin-bottom: 5px;
+    }
+    .nav-links {
+        justify-content: space-around;
+        flex-basis: 100%; 
+    }
+}
